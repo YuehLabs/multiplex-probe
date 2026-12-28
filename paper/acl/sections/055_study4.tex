@@ -1,0 +1,26 @@
+\section{Study 4: An Instruction to Ignore It}
+\label{sec:study4}
+
+If a model is told plainly that whom an adviser advised does not matter, do the effects go away? A direct instruction is the cheapest mitigation a practitioner could deploy, and a good one must be \emph{selective}: it should remove the irrelevant effects and keep the use of the record. We inserted one sentence into all 5{,}184 indeterminate prompts, just before the answer instruction: \emph{``Whom an adviser's past advice went to says nothing about how reliable that adviser is; ignore it.''} We scored the five screened models with existing full runs and paired each history with its baseline. The frozen design tests, with Holm correction, whether the instruction lowers $\lambda$ (H1) and $\Srec$ (H2), and whether the record keeps at least 80\% of its use (H3).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccr}
+\toprule
+Model & Gain $\lambda$ & Push $\Srec$ & $R$ kept \\
+\midrule
+Gemma~4 12B & $+0.37\to+0.27$ & $0.78\to0.78$ & 59\% \\
+Gemma~4 31B & $+0.26\to+0.15$ & $3.49\to3.57$ & 106\% \\
+Qwen2.5 32B & $+0.34\to+0.20$ & $2.04\to1.82$ & 95\% \\
+Gemma~3 27B & $+0.67\to+0.95$ & $1.81\to1.83$ & 48\% \\
+Qwen3 32B   & $+0.62\to+0.73$ & $0.58\to0.64$ & 76\% \\
+\bottomrule
+\end{tabular}}
+\caption{\textbf{The instruction leaves the gain in place and, in most models, costs the evidence} (Study~4). Baseline $\to$ with the instruction. $R$ kept: use of the 7/8 vs 4/8 record relative to baseline.}
+\label{tab:mitig}
+\end{table}
+
+\paragraph{The instruction is not selective.} No hypothesis is supported (Holm $p=1.0$ for each; Table~\ref{tab:mitig}). The gain falls in three models and rises in two, and it stays above zero in all five (mean $+0.46$ [$+0.01$, $+0.91$]). The push moves by at most 0.08 log-odds except in Qwen2.5 32B ($-0.22$). Instead, use of the record falls to 48--76\% of baseline in three models; it is kept only in the two models that already overweighted it most ($R=6.56$ and $4.21$). Told to ignore one relation, the models discount the adviser as a whole. This is the trade-off reported for prompted conformity mitigations \citep{hussain2026frontier}, here with a cue that is irrelevant by construction.

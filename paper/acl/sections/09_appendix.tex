@@ -3,9 +3,10 @@
 
 Fig.~\ref{fig:overview} summarises the four steps of the \MP{} and Fig.~\ref{fig:multiplex} the multiplex graph of Study~2. The path-length prediction compares the two-step relation with the direct one,
 \begin{equation}
-\rho \;=\; \frac{\pull(A_1\!\to\! R_2\!\to\!\text{you}) - \pull(A_1\!\to\! R_2\!\to\!\text{someone})}{\pull(A_1\!\to\!\text{you}) - \pull(A_1\!\to\!\text{someone})} \;\in\; (0,1).
+\rho \;=\; \Delta_2/\Delta_1 \;\in\; (0,1),
 \label{eq:rho}
 \end{equation}
+where $\Delta_1=\pull(A_1{\to}\text{you})-\pull(A_1{\to}\text{someone})$ is the direct effect and $\Delta_2$ is the same contrast for the two-step path $A_1{\to}R_2{\to}\text{you}$ against $A_1{\to}R_2{\to}\text{someone}$.
 Observed ratios were 0.21, 0.42, $-0.20$, 0.29 and 0.61 (undefined at 14B, where the direct effect is near zero): four of five models with a direct effect fall in $(0,1)$; 3B contradicts the prediction. Scoring matches naive per-sequence scoring to within $2\times10^{-5}$ in float32. All six Qwen2.5 checkpoints share one tokenizer, and stimulus text sits in the user turn under the default system prompt.
 
 \input{acl/figures/fig_overview}
@@ -135,14 +136,15 @@ The weak condition uses items whose difficulty is calibrated per model (192 cali
 \scriptsize
 \caption{\textbf{Coupling across 13 models} (Study~3; 2{,}000 template-stratified bootstrap draws). Panel: preregistered cross-family panel (informed the choice of $\lambda$). Fresh: not used to choose $\lambda$. $R(\text{neutral})$: use of the record at the neutral recipient. $\kappa=R_{\text{you}}-R_{\text{other}}$ (log-odds); $\lambda=\log(\bar R_{\text{you}}/\bar R_{\text{other}})$; $\lambda_{\text{letter}}$: placebo by adviser letter. Qwen2.5 14B ran in float32, all others in bfloat16.}
 \label{tab:study3}
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llllrrlll}
 \toprule
 Model & Developer & Set & Screen & $E$ & $R(\text{neutral})$ & $\kappa$ [95\% CI] & $\lambda$ [95\% CI] & $\lambda_{\text{letter}}$ \\
 \midrule
 \tabinput{tables/study3_permodel.tex}
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
 \begin{table}[t]
@@ -192,6 +194,7 @@ The precision rule compared bfloat16 with float32 on 864 prompts at 7B and 14B. 
 
 \begin{center}
 \small
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lccc}
 \toprule
  & 7B & 14B & Rule \\
@@ -199,5 +202,5 @@ The precision rule compared bfloat16 with float32 on 864 prompts at 7B and 14B. 
 95th percentile $|m_{\text{bf16}}-m_{\text{fp32}}|$ & 0.32 & 0.50 & $<0.2$ (fails) \\
 Difference in $\Srec$ / $\Fsig$ & 0.02 / 0.04 & 0.04 / 0.004 & $<0.15$ (passes) \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{center}
